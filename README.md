@@ -39,6 +39,21 @@ A fork of a public repository is public. If you want a private project, use **Us
 - Choose the Claude subscription login if you have an eligible [Claude subscription](https://claude.ai/). Alternatively, use an [Anthropic Console](https://console.anthropic.com/) account with billing enabled. Console usage is billed separately.
 - If the login page does not open automatically, copy the login link shown in the terminal (press `c` if prompted) and open it in a new browser tab.
 - Sign in to your Claude account and authorize access.
+
+❗ **A tricky part**
+- If you are redirected to a `localhost` address and the page does not open, keep that browser tab open. This happens because Claude runs in the Codespace, not on your computer.
+  - Look at the failed address in your browser and note the port number after `localhost:` (for example, `54545`).
+  - Return to your Codespace and open the **Ports** tab next to **Terminal**.
+  - Find the same port number. If it is missing, click **Forward a Port** and enter that number. Keep the port visibility **Private**.
+  - Copy the **Forwarded Address** for that port.
+  - Return to the failed browser tab. Replace only the `http://localhost:54545` part (using your actual port number) with the copied address. Keep `/callback` and everything after it unchanged.
+  - For example:
+    - Before: `http://localhost:54545/callback?code=...&state=...`
+    - After: `https://your-codespace-54545.app.github.dev/callback?code=...&state=...`
+  - Press **Enter**, then return to the Claude terminal and check that sign-in succeeded. Do not share the callback URL or its authorization code. If it fails, restart sign-in and try again with the new link.
+
+**End of a tricky part**
+
 - If you receive an authorization code, copy it into the original terminal prompt and press **Enter**. Never put it in a project document.
 - If Claude asks whether you trust the workspace, confirm only if you trust this repository and its configuration.
 
