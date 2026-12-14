@@ -1,0 +1,9 @@
+{
+  "name": "Claude Agents Workspace",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22-bookworm",
+  "remoteUser": "node",
+  "remoteEnv": {
+    "PATH": "${containerEnv:PATH}:/home/node/.local/bin"
+  },
+  "postCreateCommand": "bash .devcontainer/install-ai.sh && bash .devcontainer/link-claude-memory.sh"
+}
